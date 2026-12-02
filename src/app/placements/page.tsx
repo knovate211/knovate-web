@@ -1,9 +1,15 @@
 import type { Metadata } from 'next';
-import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
-import HeroImage from '@/components/home/HeroImage';
+import { pageMeta, faqLd } from '@/lib/seo';
+import { Eyebrow, Heading } from '@/components/Section';
+import FAQ from '@/components/FAQ';
+import EnquiryForm from '@/components/EnquiryForm';
+import CareerStory from '@/components/program/CareerStory';
+import PartnersSection from '@/components/home/PartnersSection';
+import AlumniStoriesSection from '@/components/home/AlumniStoriesSection';
+import { catalog } from '@/data/catalog';
 import {
-  ArrowRight, BookIcon, BriefcaseIcon, GrowthIcon, HandshakeIcon, ResumeIcon, UserIcon, UsersIcon,
+  ArrowRight, BlocksIcon, BriefcaseIcon, CodeIcon, HandshakeIcon, ResumeIcon, UserIcon, UsersIcon,
 } from '@/components/home/Icons';
 
 export const metadata: Metadata = pageMeta({
@@ -13,181 +19,237 @@ export const metadata: Metadata = pageMeta({
   path: '/placements',
 });
 
+// Same figures as the home page, so the two never disagree.
 const stats = [
+  { n: '12k+', l: 'Learners trained' },
   { n: '85%', l: 'Placement rate' },
-  { n: '12K+', l: 'Learners placed' },
-  { n: '500+', l: 'Hiring partners' },
-  { n: '4.8/5', l: 'Student satisfaction' },
+  { n: String(catalog.length), l: 'Career programs' },
 ];
 
+// What placement support actually includes.
 const support = [
-  { t: 'Resume building', d: 'Build a standout resume with expert feedback.', Icon: ResumeIcon, pos: 'right-0 top-[4%]' },
-  { t: 'Interview prep', d: 'Mock interviews, GD & technical practice.', Icon: UsersIcon, pos: 'right-0 top-[33%]' },
-  { t: 'Dedicated support', d: 'Career mentors & placement assistance until you get hired.', Icon: UserIcon, pos: 'right-0 top-[62%]' },
+  {
+    Icon: ResumeIcon, t: 'Resume & LinkedIn review',
+    d: 'A mentor reviews your resume line by line and helps you rewrite it around your projects and skills.',
+    points: ['One-page resume that fits the role', 'Projects written as results, not tasks', 'LinkedIn headline and summary'],
+  },
+  {
+    Icon: BlocksIcon, t: 'A portfolio that proves it',
+    d: 'Every program ends with real projects. We help you present them so a recruiter sees them in seconds.',
+    points: ['Clean GitHub with readable READMEs', 'Live links where the project allows', 'A short story for each project'],
+  },
+  {
+    Icon: CodeIcon, t: 'Technical practice',
+    d: 'Practice problems and auto-graded tests through the program, so interview questions feel familiar.',
+    points: ['Topic-wise practice problems', 'Timed tests like real screening rounds', 'Doubts cleared by mentors'],
+  },
+  {
+    Icon: UsersIcon, t: 'Mock interviews',
+    d: 'Practice the real thing with a mentor before you face a company — and get honest feedback after.',
+    points: ['Technical and coding rounds', 'Project deep-dive questions', 'HR round and group discussion'],
+  },
+  {
+    Icon: HandshakeIcon, t: 'Introductions & referrals',
+    d: 'When you are ready, we share your profile with hiring partners and open roles that match it.',
+    points: ['Roles matched to your program', 'Referrals where partners accept them', 'Help preparing for each company'],
+  },
+  {
+    Icon: UserIcon, t: 'A career mentor on your side',
+    d: 'Someone to ask when you are stuck — which roles to apply for, how to answer, what to do next.',
+    points: ['Application plan and tracking', 'Prep before every interview', 'Support until you get placed'],
+  },
 ];
 
-const steps = [
-  { t: 'Learn', d: 'Gain in-demand skills with expert-led programs.', Icon: BookIcon },
-  { t: 'Build', d: 'Create a strong resume and portfolio with real projects.', Icon: ResumeIcon },
-  { t: 'Practice', d: 'Ace interviews with mock tests & career coaching.', Icon: UsersIcon },
-  { t: 'Get Hired', d: 'Access top hiring partners and job opportunities.', Icon: HandshakeIcon },
-  { t: 'Grow', d: 'Start your career and keep learning with us.', Icon: GrowthIcon },
+// When each part happens across a program.
+const timeline = [
+  { when: 'From day one', t: 'Learn and build', d: 'Live classes, practice problems and your first projects. Everything you build goes into your portfolio.' },
+  { when: 'Through the program', t: 'Practise like it counts', d: 'Timed tests and topic-wise problems so you are used to solving under pressure.' },
+  { when: 'Final stretch', t: 'Get interview-ready', d: 'Resume and LinkedIn review, portfolio polish and mock interviews with feedback.' },
+  { when: 'Ready to apply', t: 'Meet companies', d: 'Introductions to hiring partners, prep for each company, and a mentor until you are placed.' },
 ];
 
-// Text wordmarks styled after each partner's brand colours.
-const partners = [
-  { n: 'tcs', cls: 'font-sans text-3xl font-light tracking-tight text-[#e4202e]' },
-  { n: 'Infosys', cls: 'font-sans text-2xl font-light text-[#007cc3]' },
-  { n: 'accenture', cls: 'font-sans text-xl font-bold text-black' },
-  { n: 'wipro', cls: 'font-sans text-lg font-semibold text-[#341c53]' },
-  { n: 'amazon', cls: 'font-sans text-xl font-bold text-[#111]' },
-  { n: 'Microsoft', cls: 'font-sans text-lg text-[#737373]' },
-  { n: 'Google', cls: 'font-sans text-2xl font-medium text-[#4285f4]' },
-  { n: 'IBM', cls: 'font-serif text-3xl font-black tracking-widest text-[#1f70c1]' },
+// What a Knovate mock interview looks like.
+const rounds = [
+  { n: '01', t: 'Coding round', d: 'Solve a problem while talking through your approach, the way screening rounds work.' },
+  { n: '02', t: 'Project deep-dive', d: 'Explain a project you built: the choices you made, what broke and how you fixed it.' },
+  { n: '03', t: 'Concepts & HR', d: 'Core questions for your stack, then “tell me about yourself”, strengths and salary talk.' },
+  { n: '04', t: 'Feedback', d: 'What went well, what to fix, and what to practise before the next one.' },
 ];
 
-const stories = [
-  { name: 'Rohit Sharma', role: 'Software Engineer | TCS', quote: 'Knovate’s placement support was fantastic! From resume building to mock interviews, everything was well-organized. I got placed at TCS within 3 months of completing my program.' },
-  { name: 'Priya Nair', role: 'Data Analyst | Accenture', quote: 'The hands-on projects and mock interviews really boosted my confidence. I’m now working as a Data Analyst at Accenture. Thank you, Knovate!' },
-  { name: 'Arjun Mehta', role: 'SDE | Amazon', quote: 'Knovate not only taught me the skills but also helped me connect with amazing recruiters. I landed my dream job at Amazon!' },
+const asks = [
+  ['Attend and practise', 'Join the live classes and keep up with practice problems and tests.'],
+  ['Finish your projects', 'Your projects are your proof. Recruiters ask about them first.'],
+  ['Apply with us', 'Keep your profile updated and apply to the roles we share with you.'],
 ];
 
-const Eyebrow = ({ children }: { children: React.ReactNode }) => (
-  <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.2em] text-gold-dark">{children}</p>
-);
+const faqs = [
+  { q: 'Is placement support included in the program fee?', a: 'Yes. Resume review, mock interviews, technical practice and placement assistance are part of every program — there is no separate placement fee.' },
+  { q: 'Do you guarantee a job?', a: 'No — and you should be careful of anyone who does. We give you the skills, the practice and the introductions; the offer comes from your interviews. We stay with you until you get placed.' },
+  { q: 'When does placement support start?', a: 'Practice and projects start from the first weeks. Resume reviews and mock interviews start in the final stretch of your program, once you have projects to talk about.' },
+  { q: 'I am from a non-CS background. Can I still get placed?', a: 'Yes. Many roles care more about what you can build than your degree. Pick a program that starts from your level, and finish the projects — they are what you will be asked about.' },
+  { q: 'What kind of roles can I apply for?', a: 'It depends on your program — for example developer, data, testing or marketing roles. Each program page lists the roles it prepares you for.' },
+  { q: 'How many mock interviews do I get?', a: 'It depends on your program — an advisor can tell you for the one you are considering. Every mock interview ends with feedback on what to fix.' },
+];
 
 export default function PlacementsPage() {
   return (
     <div className="bg-[#faf6ef]">
-      {/* Hero */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd(faqs)) }} />
+
+      {/* Hero: the whole journey, told by the animation on the right. */}
       <section className="bg-gradient-to-b from-[#f7efe2] to-[#faf6ef]">
-        <div className="mx-auto grid max-w-[1140px] items-end gap-8 px-5 lg:grid-cols-[1.05fr_1fr]">
-          <div className="py-12">
-            <Eyebrow>Placements</Eyebrow>
-            <h1 className="font-serif text-5xl font-bold leading-[1.05] tracking-tight text-ink md:text-[52px]">
-              Your skills.<br />Real opportunities.
+        <div className="mx-auto grid max-w-[1200px] items-center gap-12 px-5 py-14 md:px-8 lg:grid-cols-[1fr_1.05fr] lg:py-20">
+          <div>
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-gold-dark">Placements</p>
+            <h1 className="font-serif text-4xl font-bold leading-[1.08] tracking-tight text-ink md:text-[54px]">
+              From your first class<br className="hidden md:block" /> to your first offer.
             </h1>
-            <p className="mt-4 max-w-[400px] text-[14px] leading-relaxed text-muted">
-              At Knovate, we don&apos;t just teach — we help you get hired. With industry-aligned programs,
-              expert guidance, and a strong network of hiring partners, we&apos;re with you at every step of
-              your career journey.
+            <p className="mt-5 max-w-[520px] text-[17px] leading-relaxed text-muted">
+              Skills get you shortlisted. Practice gets you through the interview. We help with both —
+              resume reviews, mock interviews, technical practice and introductions to hiring partners,
+              all built into your program.
             </p>
-            <div className="mt-6 flex flex-wrap gap-y-4">
+            <dl className="mt-8 flex flex-wrap gap-y-4">
               {stats.map((s, i) => (
-                <div key={s.l} className={`pr-7 ${i ? 'border-l border-ink/15 pl-7' : ''}`}>
-                  <p className="font-serif text-[24px] font-bold leading-none text-gold-dark">{s.n}</p>
-                  <p className="mt-2 text-[12px] text-muted">{s.l}</p>
+                <div key={s.l} className={`pr-8 ${i ? 'border-l border-ink/15 pl-8' : ''}`}>
+                  <dt className="sr-only">{s.l}</dt>
+                  <dd className="font-serif text-3xl font-bold leading-none text-gold-dark">{s.n}</dd>
+                  <dd className="mt-2 text-sm text-muted">{s.l}</dd>
                 </div>
               ))}
-            </div>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Link href="/programs" className="inline-flex items-center gap-2 rounded-lg bg-gold px-5 py-2.5 text-[14px] font-semibold text-white shadow-sm hover:bg-gold-dark">
+            </dl>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link href="/programs" className="inline-flex items-center gap-2 rounded-lg bg-gold px-6 py-3 font-semibold text-white shadow-sm hover:bg-gold-dark">
                 Explore programs <ArrowRight />
               </Link>
-              <Link href="/contact" className="inline-flex items-center rounded-lg border border-ink/10 bg-white px-5 py-2.5 text-[14px] font-medium text-ink hover:bg-sand">
+              <a href="#talk" className="inline-flex items-center rounded-lg border border-ink/15 bg-white px-6 py-3 font-semibold text-ink hover:bg-sand">
                 Talk to an advisor
-              </Link>
+              </a>
             </div>
           </div>
-
-          <div className="relative hidden h-[400px] lg:block">
-            <div className="absolute bottom-0 left-[4%] h-[340px] w-[340px] rounded-full bg-[#f3e2c6]/70" />
-            <p className="absolute left-0 top-[14%] z-20 -rotate-12 font-serif text-[13px] italic leading-relaxed text-ink/80">
-              From<br />learning to<br />landing —<br />we support<br />you.
-            </p>
-            <svg className="absolute right-[36%] top-[26%] z-20 h-10 w-10 text-gold" viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M10 4l6 10M30 12l-12 6M34 26H20" /></svg>
-            <div className="absolute inset-y-0 left-[12%] right-[28%]"><HeroImage src="/images/placements-hero.png" /></div>
-            {support.map(({ t, d, Icon, pos }) => (
-              <div key={t} className={`absolute z-20 flex w-[160px] gap-3 rounded-xl bg-white/90 p-3 shadow-[0_8px_30px_rgba(60,40,10,0.08)] ${pos}`}>
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#f6e6cf] text-gold-dark"><Icon width={18} height={18} /></span>
-                <div>
-                  <p className="text-[11px] font-semibold text-ink">{t}</p>
-                  <p className="mt-1 text-[10px] leading-snug text-muted">{d}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <CareerStory />
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1140px] space-y-10 px-5 py-6">
-        {/* How it works */}
-        <section className="grid gap-8 rounded-2xl bg-[#f6efe4] p-7 lg:grid-cols-[250px_1fr]">
-          <div>
-            <Eyebrow>How it works</Eyebrow>
-            <h2 className="font-serif text-[26px] font-bold leading-tight text-ink">Your path to a successful career</h2>
-            <p className="mt-3 text-[13px] leading-relaxed text-muted">We prepare you with the right skills, connections and confidence to land your dream job.</p>
-            <Link href="/programs" className="mt-6 inline-flex items-center gap-2 rounded-lg border border-gold/60 px-5 py-2 text-[12px] font-medium text-gold-dark hover:bg-gold hover:text-white">
-              Learn more <ArrowRight width={14} height={14} />
-            </Link>
+      {/* What you get */}
+      <section className="mx-auto max-w-[1200px] px-5 py-16 md:px-8 md:py-20">
+        <div className="max-w-2xl">
+          <Eyebrow>What placement support includes</Eyebrow>
+          <Heading>Everything between “I learnt it” and “I got the job”</Heading>
+          <p className="mt-4 text-[17px] leading-relaxed text-muted">
+            Six kinds of help, included in every program. No separate placement fee.
+          </p>
+        </div>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {support.map(({ Icon, t, d, points }) => (
+            <article key={t} className="flex flex-col rounded-2xl bg-white p-7 shadow-[0_8px_30px_rgba(60,40,10,0.06)]">
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#f6e6cf] text-gold-dark"><Icon width={24} height={24} /></span>
+              <h3 className="mt-5 font-serif text-xl font-semibold text-ink">{t}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted">{d}</p>
+              <ul className="mt-5 space-y-2 border-t border-ink/5 pt-5 text-sm text-ink/80">
+                {points.map((p) => (
+                  <li key={p} className="flex gap-2.5">
+                    <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden />{p}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* When it happens */}
+      <section className="bg-[#f6efe4]">
+        <div className="mx-auto max-w-[1200px] px-5 py-16 md:px-8 md:py-20">
+          <div className="max-w-2xl">
+            <Eyebrow>How it fits your program</Eyebrow>
+            <Heading>Placement prep starts on day one</Heading>
+            <p className="mt-4 text-[17px] leading-relaxed text-muted">
+              It is not a last-week add-on. Each stage of your program builds toward the interview.
+            </p>
           </div>
-          <ol className="grid gap-6 sm:grid-cols-3 lg:grid-cols-5">
-            {steps.map(({ t, d, Icon }, i) => (
-              <li key={t} className="relative">
-                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#f6dfc0] text-gold-dark"><Icon width={30} height={30} strokeWidth={1.5} /></span>
-                {i < steps.length - 1 && <ArrowRight className="absolute left-[112px] top-6 hidden text-gold lg:block" width={16} height={16} strokeWidth={1.5} />}
-                <h3 className="mt-5 text-[14px] font-semibold text-ink">{i + 1}. {t}</h3>
-                <p className="mt-3 max-w-[120px] text-[11px] leading-relaxed text-muted">{d}</p>
+          <ol className="relative mt-12 grid gap-8 md:grid-cols-4 md:gap-6">
+            <span className="absolute left-[22px] right-[22px] top-[22px] hidden h-0.5 bg-gold/30 md:block" aria-hidden />
+            {timeline.map((s, i) => (
+              <li key={s.t} className="relative flex gap-5 md:block">
+                <span className={`relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-serif text-lg font-semibold ${
+                  i === timeline.length - 1 ? 'bg-gold text-white' : 'border-2 border-gold bg-cream text-gold-dark'
+                }`}>{i === timeline.length - 1 ? '★' : i + 1}</span>
+                <div className="md:mt-5">
+                  <p className="text-xs font-semibold uppercase tracking-[0.15em] text-muted">{s.when}</p>
+                  <h3 className="mt-1 text-lg font-semibold text-ink">{s.t}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-muted">{s.d}</p>
+                </div>
               </li>
             ))}
           </ol>
-        </section>
+        </div>
+      </section>
 
-        {/* Hiring partners */}
-        <section className="px-2">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <Eyebrow>Our hiring partners</Eyebrow>
-              <h2 className="font-serif text-[26px] font-bold text-ink">Top companies hire Knovate learners</h2>
-              <p className="mt-1 max-w-[440px] text-[12px] leading-relaxed text-muted">We&apos;re proud to partner with leading companies across industries to bring you real job opportunities and career growth.</p>
-            </div>
-            <Link href="/contact" className="inline-flex items-center gap-1.5 text-[11px] font-medium text-gold-dark hover:text-gold">View all partners <ArrowRight width={14} height={14} /></Link>
+      {/* Inside a mock interview */}
+      <section className="mx-auto max-w-[1200px] px-5 py-16 md:px-8 md:py-20">
+        <div className="grid gap-10 rounded-3xl bg-ink p-8 text-cream md:p-12 lg:grid-cols-[1fr_1.5fr]">
+          <div>
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-gold">Mock interviews</p>
+            <h2 className="font-serif text-3xl font-semibold leading-tight md:text-4xl">Your first interview should not be the real one</h2>
+            <p className="mt-4 leading-relaxed text-[#d9cfbd]">
+              A mentor plays the interviewer and runs it like a company would. You find your gaps here,
+              not in front of a recruiter.
+            </p>
+            <BriefcaseIcon className="mt-8 hidden text-gold lg:block" width={44} height={44} strokeWidth={1.4} />
           </div>
-          <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-8">
-            {partners.map((p) => (
-              <div key={p.n} className="flex h-[60px] items-center justify-center rounded-md border border-ink/5 bg-white">
-                <span className={p.cls}>{p.n}</span>
-              </div>
+          <ol className="grid gap-4 sm:grid-cols-2">
+            {rounds.map((r) => (
+              <li key={r.n} className="rounded-2xl bg-white/[0.06] p-6">
+                <span className="font-serif text-2xl font-semibold text-gold">{r.n}</span>
+                <h3 className="mt-2 text-lg font-semibold">{r.t}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-[#d9cfbd]">{r.d}</p>
+              </li>
             ))}
-          </div>
-        </section>
+          </ol>
+        </div>
+      </section>
 
-        {/* Success stories */}
-        <section className="grid gap-5 rounded-2xl bg-[#f6efe4] p-7 lg:grid-cols-[330px_1fr]">
-          <div className="pt-3">
-            <Eyebrow>Student success stories</Eyebrow>
-            <h2 className="font-serif text-[26px] font-bold text-ink">Real people. Real careers.</h2>
-            <p className="mt-2 max-w-[270px] text-[12px] leading-relaxed text-muted">Hear from our learners who turned their skills into opportunities with Knovate.</p>
+      <PartnersSection />
+      <AlumniStoriesSection />
+
+      {/* What we ask of you */}
+      <section className="mx-auto max-w-[1200px] px-5 py-16 md:px-8 md:py-20">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:items-center">
+          <div>
+            <Eyebrow>Your part</Eyebrow>
+            <Heading>We do our part. Here is yours.</Heading>
+            <p className="mt-4 leading-relaxed text-muted">
+              Placement support works best for learners who show up. Three things make the biggest difference.
+            </p>
           </div>
-          <div className="grid gap-5 md:grid-cols-3">
-            {stories.map((s) => (
-              <figure key={s.name} className="rounded-lg bg-white p-4 shadow-[0_4px_20px_rgba(60,40,10,0.05)]">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f6dfc0] font-semibold text-gold-dark">
-                  {s.name.split(' ').map((w) => w[0]).join('')}
-                </span>
-                <blockquote className="mt-2 text-[10.5px] leading-relaxed text-muted">&ldquo;{s.quote}&rdquo;</blockquote>
-                <figcaption className="mt-2">
-                  <p className="text-[10.5px] font-semibold text-ink">{s.name}</p>
-                  <p className="text-[10px] text-muted">{s.role}</p>
-                  <p className="mt-1.5 text-[13px] tracking-[0.15em] text-amber-500" aria-label="5 out of 5 stars">★★★★★</p>
-                </figcaption>
-              </figure>
+          <ol className="grid gap-4 sm:grid-cols-3">
+            {asks.map(([t, d], i) => (
+              <li key={t} className="rounded-2xl border border-ink/10 bg-white p-6">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-sand text-sm font-bold text-gold-dark">{i + 1}</span>
+                <h3 className="mt-4 font-semibold text-ink">{t}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">{d}</p>
+              </li>
             ))}
-          </div>
-        </section>
+          </ol>
+        </div>
+      </section>
 
-        {/* CTA banner */}
-        <section className="relative flex flex-wrap items-center gap-6 overflow-hidden rounded-xl bg-gradient-to-r from-[#b8782f] via-[#c98a3a] to-[#b5701f] px-10 py-5 text-white">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20"><BriefcaseIcon width={20} height={20} /></span>
-          <div className="flex-1">
-            <h2 className="font-serif text-[18px] font-bold">Ready to take the next step in your career?</h2>
-            <p className="mt-1 text-[11px] text-white/90">Join thousands of learners who have already built their dream careers with Knovate.</p>
+      {/* FAQ + advisor */}
+      <section id="talk" className="scroll-mt-24 bg-[#f6efe4]">
+        <div className="mx-auto grid max-w-[1200px] gap-12 px-5 py-16 md:px-8 md:py-20 lg:grid-cols-[1.4fr_1fr]">
+          <div>
+            <Eyebrow>Questions</Eyebrow>
+            <Heading>About placements</Heading>
+            <div className="mt-8 [&>div]:max-w-none"><FAQ items={faqs} /></div>
           </div>
-          <Link href="/enroll" className="inline-flex items-center gap-2 rounded-md bg-white px-4 py-2 text-[12px] font-medium text-gold-dark hover:bg-cream">
-            Enroll now <ArrowRight width={14} height={14} />
-          </Link>
-        </section>
-      </div>
+          <div className="self-start rounded-2xl bg-white p-7 shadow-[0_12px_40px_-20px_rgba(60,40,10,0.3)]">
+            <h2 className="font-serif text-2xl font-semibold text-ink">Talk to an advisor</h2>
+            <p className="mb-5 mt-1.5 text-sm text-muted">Tell us your background and the role you want. We will suggest a program and explain how placement support works for it.</p>
+            <EnquiryForm source="placements" compact />
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

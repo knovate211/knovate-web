@@ -12,6 +12,10 @@ const nextConfig = {
     return [
       { source: '/courses', destination: '/programs', permanent: true },
       { source: '/courses/:slug', destination: '/programs/:slug', permanent: true },
+      // The catalog preview went live at /programs.
+      { source: '/programs-v2', destination: '/programs', permanent: false },
+      { source: '/programs-v2/:slug', destination: '/programs/:slug', permanent: false },
+      { source: '/home-v2', destination: '/', permanent: false },
     ];
   },
   async rewrites() {
