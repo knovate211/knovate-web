@@ -46,3 +46,14 @@ body { background: #f7f3ec; color: #2b2620; }
   .knv-pop, .knv-slide, .knv-rise { opacity: 1; animation: none; }
   .knv-fill { width: 100%; }
 }
+
+/* Scholarship test preview: a line types in, an answer gets picked, a bar grows. */
+@keyframes knv-type-k { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes knv-pick-k { 0%, 55% { border-color: rgba(43,38,32,0.1); background: transparent; } 100% { border-color: #c98a3a; background: rgba(201,138,58,0.1); } }
+@keyframes knv-grow-k { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.knv-type { clip-path: inset(0 100% 0 0); animation: knv-type-k 0.35s steps(18) forwards; }
+.knv-pick { animation: knv-pick-k 1.6s ease-out; }
+.knv-grow { transform-origin: left; animation: knv-grow-k 1.2s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .knv-type, .knv-pick, .knv-grow { animation: none; clip-path: none; transform: none; }
+}
