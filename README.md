@@ -1,6 +1,6 @@
-# Knovate — Marketing Website
+# Knovete — Marketing Website
 
-The public marketing site for the Knovate learning platform. Built with **Next.js
+The public marketing site for the Knovete learning platform. Built with **Next.js
 (App Router) + TypeScript + Tailwind**, statically generated for SEO and speed.
 Contact/enquiry forms post to the platform's public `POST /api/inquiries`
 endpoint, and submissions appear in the **admin panel** under *Enquiries*.
@@ -39,5 +39,5 @@ in that file — the recommended setup keeps the form same-origin via `API_TARGE
 
 ## Placeholders to replace before launch
 Course descriptions, pricing (₹ values), testimonials, partner names, stats, blog
-posts, contact details (`src/data/site.ts`), and the Knovate logo (currently a
+posts, contact details (`src/data/site.ts`), and the Knovete logo (currently a
 text wordmark in `Navbar`/`Footer`).

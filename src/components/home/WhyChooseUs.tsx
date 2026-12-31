@@ -60,7 +60,7 @@ function FlipCard({ t, img, d }: (typeof reasons)[number]) {
   );
 }
 
-// Eight reasons to pick Knovate. Each card flips to show a short description:
+// Eight reasons to pick Knovete. Each card flips to show a short description:
 // on hover with a mouse, on tap on touch screens, and on keyboard focus. Images live in /public/images/why.
 export default function WhyChooseUs() {
   return (

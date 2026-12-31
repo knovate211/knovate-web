@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-export const SUPPORT_EMAIL = 'support@knovate.com';
+export const SUPPORT_EMAIL = 'support@knovete.com';
 
 // Company details shown on the Terms and Privacy Policy pages. Indian consumer and IT rules expect the
 // Grievance Officer's name and the registered office on this page, so fill these
@@ -8,7 +8,7 @@ export const SUPPORT_EMAIL = 'support@knovate.com';
 // rather than shown as placeholders.
 export const LEGAL = {
   grievanceOfficer: '', // e.g. 'Asha Rao'
-  entityName: '', // e.g. 'Knovate Learning Private Limited'
+  entityName: '', // e.g. 'Knovete Learning Private Limited'
   address: '',
   gstin: '',
 };

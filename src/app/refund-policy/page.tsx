@@ -7,7 +7,7 @@ import { Block, LEGAL, List, Mail, Para, SubBlock, Term } from '@/components/Pol
 export const metadata: Metadata = pageMeta({
   title: 'Privacy Policy',
   description:
-    'How Knovate uses and shares your information, plus when you can cancel a program or exam and how refunds work.',
+    'How Knovete uses and shares your information, plus when you can cancel a program or exam and how refunds work.',
   path: '/refund-policy',
 });
 
@@ -31,7 +31,7 @@ export default function RefundPolicyPage() {
         <Heading as="h1" className="max-w-3xl">Privacy Policy</Heading>
         <p className="mt-4 text-sm text-muted">Last updated: {LAST_UPDATED}</p>
         <p className="mt-4 max-w-2xl text-lg text-muted">
-          At Knovate, we want you to learn with confidence. This policy explains when you can cancel, how refunds work, and how we use and share your information.
+          At Knovete, we want you to learn with confidence. This policy explains when you can cancel, how refunds work, and how we use and share your information.
         </p>
       </Section>
 
@@ -50,7 +50,7 @@ export default function RefundPolicyPage() {
             </p>
           </Block>
 
-          <Block n={2} title="Cancellation by Knovate">
+          <Block n={2} title="Cancellation by Knovete">
             <p>If we cancel a program or batch, you can choose either:</p>
             <List>
               <li>A full refund, or</li>
@@ -166,7 +166,7 @@ export default function RefundPolicyPage() {
                 <li>With your consent, send news about new programs. You can unsubscribe at any time.</li>
               </List>
             </SubBlock>
-            <SubBlock title="Keep Knovate safe">
+            <SubBlock title="Keep Knovete safe">
               <List>
                 <li>Prevent fraud and cheating, and keep the platform secure.</li>
               </List>
@@ -257,7 +257,7 @@ export default function RefundPolicyPage() {
             <SubBlock title="When you ask us to delete your data">
               <List>
                 <li>
-                  You can ask for deletion at any time by writing to <Mail address="privacy@knovate.com" />.
+                  You can ask for deletion at any time by writing to <Mail address="privacy@knovete.com" />.
                 </li>
                 <li>We will respond within 30 days.</li>
                 <li>
@@ -303,7 +303,7 @@ export default function RefundPolicyPage() {
               </Term>
             </List>
             <Para label="How to use your rights">
-              Write to <Mail address="privacy@knovate.com" /> from your registered email address. We may ask you to confirm
+              Write to <Mail address="privacy@knovete.com" /> from your registered email address. We may ask you to confirm
               your identity first. We will respond within 30 days, and there is no charge.
             </Para>
             <Para label="Before you delete your account">
@@ -331,7 +331,7 @@ export default function RefundPolicyPage() {
             <Para label="If something goes wrong">
               No system can be completely secure. If a data breach affects you, we will tell you and the Data Protection
               Board of India as the law requires. To report a security concern or vulnerability, write to{' '}
-              <Mail address="security@knovate.com" />.
+              <Mail address="security@knovete.com" />.
             </Para>
           </Block>
 
@@ -373,7 +373,7 @@ export default function RefundPolicyPage() {
             <SubBlock title="A parent’s or guardian’s rights">
               <List>
                 <li>
-                  Write to <Mail address="privacy@knovate.com" /> at any time to see, correct, or delete a minor
+                  Write to <Mail address="privacy@knovete.com" /> at any time to see, correct, or delete a minor
                   learner&apos;s data, or to withdraw consent.
                 </li>
                 <li>
@@ -416,7 +416,7 @@ export default function RefundPolicyPage() {
                 <li><span className="font-semibold text-ink">Address:</span> {LEGAL.address}</li>
               )}
               <li>
-                <span className="font-semibold text-ink">Email:</span> <Mail address="grievance@knovate.com" />
+                <span className="font-semibold text-ink">Email:</span> <Mail address="grievance@knovete.com" />
               </li>
             </ul>
             <SubBlock title="How it works">

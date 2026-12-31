@@ -13,6 +13,7 @@ import HomeFAQ from '@/components/home/HomeFAQ';
 import JourneyTimeline, { type JourneyStep } from '@/components/program/JourneyTimeline';
 import StickyEnrollBar from '@/components/program/StickyEnrollBar';
 import CareerStory from '@/components/program/CareerStory';
+import StackTowerHero from '@/components/program/StackTowerHero';
 
 // A program page, told as a journey: hero with the career-story animation,
 // what the program is about, the step-by-step path, outcomes, projects,
@@ -147,8 +148,8 @@ export default function ProgramPage({ params }: { params: { slug: string } }) {
         ? 'Yes. It starts from the fundamentals and assumes no background.'
         : `It is an ${c.level.toLowerCase()} program. Some basic familiarity helps; if you are unsure, talk to an advisor and we will help you choose the right starting point.`,
     },
-    { q: 'Can I get a scholarship?', a: `Yes. Take the free 60-minute Knovate scholarship test and you can get up to ${maxScholarship}% off the program fee, depending on your score.` },
-    { q: 'Will I receive a certificate?', a: 'Yes. You get a certificate of completion, and you can also take the proctored Knovate certification exam. Every certificate has a credential ID and a public page employers can check.' },
+    { q: 'Can I get a scholarship?', a: `Yes. Take the free 60-minute Knovete scholarship test and you can get up to ${maxScholarship}% off the program fee, depending on your score.` },
+    { q: 'Will I receive a certificate?', a: 'Yes. You get a certificate of completion, and you can also take the proctored Knovete certification exam. Every certificate has a credential ID and a public page employers can check.' },
     { q: 'Is there placement support?', a: 'Yes. Alongside the program you get resume reviews, mock interviews, technical practice and introductions to our hiring partners.' },
   ];
 
@@ -161,7 +162,7 @@ export default function ProgramPage({ params }: { params: { slug: string } }) {
     url: `${SITE_URL}/programs/${c.slug}`,
     educationalLevel: c.level,
     teaches: c.outcomes,
-    provider: { '@type': 'EducationalOrganization', name: 'Knovate', url: SITE_URL },
+    provider: { '@type': 'EducationalOrganization', name: 'Knovete', url: SITE_URL },
     hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', courseWorkload: `P${parseInt(c.duration, 10) || 0}M` },
   };
   const crumbs = breadcrumbLd([
@@ -203,7 +204,7 @@ export default function ProgramPage({ params }: { params: { slug: string } }) {
             <Link href={scholarshipHref} className="font-semibold text-gold-dark hover:text-gold">Take the test →</Link>
           </p>
           </div>
-          <CareerStory />
+          {c.slug === 'full-stack' ? <StackTowerHero /> : <CareerStory />}
         </div>
       </header>
 
@@ -333,7 +334,7 @@ export default function ProgramPage({ params }: { params: { slug: string } }) {
         <div className="grid gap-10 md:grid-cols-2">
           {[
             { kind: 'course' as const, name: 'Certificate of completion', how: 'Awarded when you finish the program.', link: null },
-            { kind: 'exam' as const, name: 'Knovate certification', how: 'Earned by passing the proctored certification exam, with your score on it.', link: { href: '/certifications', text: 'About certification exams →' } },
+            { kind: 'exam' as const, name: 'Knovete certification', how: 'Earned by passing the proctored certification exam, with your score on it.', link: { href: '/certifications', text: 'About certification exams →' } },
           ].map((x) => (
             <figure key={x.kind} className="flex flex-col">
               <div className="rounded-lg bg-white p-2 shadow-[0_20px_50px_-25px_rgba(43,38,32,.45)]" aria-hidden>

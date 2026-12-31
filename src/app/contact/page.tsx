@@ -8,7 +8,7 @@ import { site } from '@/data/site';
 export const metadata: Metadata = pageMeta({
   title: 'Contact Us — Talk to a Program Advisor',
   description:
-    'Questions about a program, fees, batch dates or placements? Tell us your goal and a Knovate advisor will help you pick the right track.',
+    'Questions about a program, fees, batch dates or placements? Tell us your goal and a Knovete advisor will help you pick the right track.',
   path: '/contact',
 });
 

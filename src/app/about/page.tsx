@@ -7,7 +7,7 @@ import CTASection from '@/components/CTASection';
 export const metadata: Metadata = pageMeta({
   title: 'About Us — Mentor-Led Tech Education',
   description:
-    'Knovate is a mentor-led learning platform from Bengaluru helping students and professionals build job-ready skills in software, data, AI and digital marketing.',
+    'Knovete is a mentor-led learning platform from Bengaluru helping students and professionals build job-ready skills in software, data, AI and digital marketing.',
   path: '/about',
 });
 
@@ -38,10 +38,10 @@ export default function AboutPage() {
   return (
     <>
       <Section className="bg-sand/50 !pb-10">
-        <Eyebrow>About Knovate</Eyebrow>
+        <Eyebrow>About Knovete</Eyebrow>
         <Heading as="h1" className="max-w-3xl">Practical tech education, built around people</Heading>
         <p className="mt-4 max-w-2xl text-lg text-muted">
-          Knovate is a mentor-led learning platform from Bengaluru. We help students and working professionals build
+          Knovete is a mentor-led learning platform from Bengaluru. We help students and working professionals build
           job-ready skills in software development, data, AI, and digital marketing, by building real things with the right
           mentors beside them.
         </p>
@@ -86,14 +86,14 @@ export default function AboutPage() {
           <div>
             <h2 className="font-serif text-2xl font-semibold text-ink">Who we work with</h2>
             <p className="mt-4 text-ink/90">
-              Learners, colleges that run Knovate programs as batches, and{' '}
+              Learners, colleges that run Knovete programs as batches, and{' '}
               <Link href="/hire" className={link}>companies</Link> that hire from our learners and use our tests.
             </p>
           </div>
           <div>
             <h2 className="font-serif text-2xl font-semibold text-ink">Get in touch</h2>
             <p className="mt-4 text-ink/90">
-              <a href="mailto:hello@knovate.com" className={link}>hello@knovate.com</a>, or use the{' '}
+              <a href="mailto:hello@knovete.com" className={link}>hello@knovete.com</a>, or use the{' '}
               <Link href="/contact" className={link}>contact form</Link>. We reply within one working day.
             </p>
           </div>

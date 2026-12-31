@@ -63,8 +63,8 @@ export default async function CertificationsPage() {
     { q: 'Do I need a webcam?', a: camera ? 'For proctored exams, yes — your camera must be on for the whole attempt. The exam page tells you before you pay.' : 'The exam page tells you before you pay whether your camera needs to be on.' },
     { q: 'What happens if I do not pass?', a: 'You see your score straight away. Resits open seven days after an attempt. If your fee covers more than one attempt, the next one uses a different set of questions.' },
     { q: 'What if my exam link does not arrive?', a: 'Check your spam folder, then contact us and we will resend it. Your paid attempt is never lost.' },
-    { q: 'How is this different from a program certificate?', a: 'A program certificate says you completed a Knovate program. An exam certificate says you passed an independent, proctored test, and it shows your score. You can earn both.' },
-    { q: 'How does an employer check my certificate?', a: 'Every certificate has a credential ID and a public page on knovate.com that confirms it is genuine. They can also enter the ID at the bottom of this page.' },
+    { q: 'How is this different from a program certificate?', a: 'A program certificate says you completed a Knovete program. An exam certificate says you passed an independent, proctored test, and it shows your score. You can earn both.' },
+    { q: 'How does an employer check my certificate?', a: 'Every certificate has a credential ID and a public page on knovete.com that confirms it is genuine. They can also enter the ID at the bottom of this page.' },
   ];
 
   const steps = [
@@ -80,7 +80,7 @@ export default async function CertificationsPage() {
       <section className="bg-sand">
         <div className="mx-auto flex max-w-content flex-wrap items-center gap-14 px-6 pb-20 pt-16 md:pt-20">
           <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-5">
-            <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-terracotta">Knovate certification</p>
+            <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-terracotta">Knovete certification</p>
             <h1 className="font-serif text-4xl font-semibold leading-[1.05] text-ink md:text-[56px]">
               Prove what you can do — with a certificate employers can check.
             </h1>
@@ -107,7 +107,7 @@ export default async function CertificationsPage() {
                 title={exams[0]?.title ?? 'Java Development'}
                 description={
                   courseSummary(exams[0]?.title ?? 'Java Development') ||
-                  'Tested on the full syllabus of the matching Knovate course in one proctored online exam.'
+                  'Tested on the full syllabus of the matching Knovete course in one proctored online exam.'
                 }
                 scorePercent={0}
                 issuedAt={new Date().toISOString()}
@@ -141,7 +141,7 @@ export default async function CertificationsPage() {
             { t: 'Looking for your first job', d: 'Add a credential with a score to your CV and LinkedIn, so a recruiter has something concrete to go on.' },
             { t: 'Switching careers', d: 'Show that you have learnt a new stack on your own, without needing a degree in it.' },
             { t: 'Already working', d: 'Back up a promotion or a move to a new team with an independent check of your skills.' },
-            { t: 'Hiring', d: 'Check any Knovate certificate in seconds with its credential ID — no emails or calls needed.' },
+            { t: 'Hiring', d: 'Check any Knovete certificate in seconds with its credential ID — no emails or calls needed.' },
           ].map((c) => (
             <div key={c.t} className="rounded-xl bg-white p-6 shadow-[0_8px_30px_rgba(60,40,10,0.06)]">
               <h3 className="text-[17px] font-semibold text-ink">{c.t}</h3>
@@ -157,7 +157,7 @@ export default async function CertificationsPage() {
           <div>
             <Heading>What the exam is like</Heading>
             <p className="mt-3 leading-relaxed text-muted">
-              Every exam is built from a Knovate program syllabus, so you know exactly what to prepare.
+              Every exam is built from a Knovete program syllabus, so you know exactly what to prepare.
               Open any exam to see the modules it covers.
             </p>
             <ul className="mt-6 space-y-4">
@@ -199,7 +199,7 @@ export default async function CertificationsPage() {
       {/* Exams */}
       <Section id="exams" className="!pb-4">
         <Heading>Choose your exam</Heading>
-        <p className="mb-6 mt-1.5 text-muted">Each exam maps to a Knovate program syllabus.</p>
+        <p className="mb-6 mt-1.5 text-muted">Each exam maps to a Knovete program syllabus.</p>
         {!reachable ? (
           <p className="rounded-xl border border-ink/10 bg-white p-8 text-center text-muted">
             We could not load the exam list just now. Please refresh, or{' '}
@@ -238,7 +238,7 @@ export default async function CertificationsPage() {
                 ['Your score', 'The percentage you scored — not just “passed”.'],
                 ['Date issued', 'The day you passed.'],
                 ['Credential ID', 'A unique code printed as KNV-XXXX-XXXX.'],
-                ['Verification link', 'A public page on knovate.com that confirms the certificate is genuine.'],
+                ['Verification link', 'A public page on knovete.com that confirms the certificate is genuine.'],
               ].map(([t, d], i) => (
                 <div key={t} className="flex gap-4">
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sand text-sm font-bold text-gold-dark">{i + 1}</span>
@@ -252,12 +252,12 @@ export default async function CertificationsPage() {
 
       {/* Exam certificate vs program certificate */}
       <Section className="!pb-4">
-        <Heading>Two kinds of Knovate certificate</Heading>
+        <Heading>Two kinds of Knovete certificate</Heading>
         <p className="mt-1.5 max-w-2xl text-muted">You can earn one or both. The exam certificate shows your score; the program certificate shows what you completed.</p>
         <div className="mt-7 grid gap-5 md:grid-cols-2">
           {[
             { tag: 'Certificate of Achievement', t: 'Certification exam', who: 'Anyone — no program needed', how: 'Pass one proctored online exam', shows: 'Your score, date and credential ID', href: '#exams', cta: 'Choose an exam' },
-            { tag: 'Certificate of Completion', t: 'Knovate program', who: 'Learners enrolled in a program', how: 'Finish the live classes and projects', shows: 'The program you completed, date and credential ID', href: '/programs', cta: 'Browse programs' },
+            { tag: 'Certificate of Completion', t: 'Knovete program', who: 'Learners enrolled in a program', how: 'Finish the live classes and projects', shows: 'The program you completed, date and credential ID', href: '/programs', cta: 'Browse programs' },
           ].map((c, i) => (
             <div key={c.t} className={`flex flex-col rounded-2xl p-7 ${i === 0 ? 'bg-ink text-cream' : 'border border-ink/10 bg-white'}`}>
               <p className={`text-xs font-bold uppercase tracking-[0.15em] ${i === 0 ? 'text-gold' : 'text-gold-dark'}`}>{c.tag}</p>
@@ -310,7 +310,7 @@ export default async function CertificationsPage() {
       <Section id="verify">
         <div className="flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-ink/10 bg-white p-7 md:px-8">
           <div className="min-w-0 flex-[1_1_320px]">
-            <h2 className="text-xl font-semibold text-ink">Hiring someone with a Knovate certificate?</h2>
+            <h2 className="text-xl font-semibold text-ink">Hiring someone with a Knovete certificate?</h2>
             <p className="mt-1.5 text-muted">Enter the credential ID printed on it to confirm it is genuine.</p>
           </div>
           <div className="min-w-0 flex-[1_1_360px]"><VerifyLookup className="" /></div>

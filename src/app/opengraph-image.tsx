@@ -33,7 +33,7 @@ export default function OpengraphImage() {
         <div style={{ marginTop: 24, fontSize: 30, color: '#6c6455', maxWidth: 820 }}>
           Mentor-led tech programs, real projects and placement support.
         </div>
-        <div style={{ marginTop: 'auto', fontSize: 24, color: '#b5701f' }}>knovate.com</div>
+        <div style={{ marginTop: 'auto', fontSize: 24, color: '#b5701f' }}>knovete.com</div>
       </div>
     ),
     size,

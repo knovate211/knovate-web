@@ -47,7 +47,7 @@ export default function PostPage({ params }: { params: { slug: string } }) {
     url: `${SITE_URL}/blog/${p.slug}`,
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/blog/${p.slug}` },
     author: { '@type': 'Organization', name: p.author },
-    publisher: { '@type': 'Organization', name: 'Knovate' },
+    publisher: { '@type': 'Organization', name: 'Knovete' },
   };
 
   return (

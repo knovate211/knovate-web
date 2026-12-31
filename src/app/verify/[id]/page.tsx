@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 export function generateMetadata({ params }: { params: { id: string } }): Metadata {
   return {
     title: `Verify ${params.id.toUpperCase()}`,
-    description: 'Check whether a Knovate certificate is genuine.',
+    description: 'Check whether a Knovete certificate is genuine.',
     // A credential page is for whoever holds the link, not for search engines:
     // indexing them would publish a list of certificate holders.
     robots: { index: false, follow: false },
@@ -110,7 +110,7 @@ export default async function VerifyCredentialPage({ params }: { params: { id: s
         </div>
 
         <p className="mt-6 text-center text-sm text-muted">
-          Issued by Knovate.{' '}
+          Issued by Knovete.{' '}
           <Link href="/certifications" className="font-semibold text-gold-dark">See our exams</Link>.
         </p>
       </div>

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import ReferralLanding from '@/components/referral/ReferralLanding';
 
 export const metadata: Metadata = {
-  title: 'Welcome to Knovate',
+  title: 'Welcome to Knovete',
   // A referral link is for the person holding it, not for search engines.
   robots: { index: false, follow: false },
 };

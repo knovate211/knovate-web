@@ -4,7 +4,7 @@ import ApplicationReceived from '@/components/scholarship/ApplicationReceived';
 
 export const metadata: Metadata = {
   title: 'Check your email',
-  description: 'Your Knovate scholarship application has been received — your test link is on its way.',
+  description: 'Your Knovete scholarship application has been received — your test link is on its way.',
   robots: { index: false, follow: false },
 };
 

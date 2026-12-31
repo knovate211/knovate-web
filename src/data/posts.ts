@@ -1,7 +1,7 @@
 // Blog posts (hardcoded for launch). Content is an array of blocks so pages stay
 // simple; swap for MDX later if non-devs need to edit.
 //
-// Keep the advice concrete and honest: every claim about Knovate here must be
+// Keep the advice concrete and honest: every claim about Knovete here must be
 // something the platform actually does (see data/courses.ts and data/syllabus.ts).
 // No invented placement figures, salaries or student counts.
 export interface Block {
@@ -32,7 +32,7 @@ export const posts: Post[] = [
     excerpt:
       'A realistic month-by-month roadmap — what to learn, what to skip, and how to tell whether you are actually ready to apply.',
     date: '2026-08-01',
-    author: 'Knovate Team',
+    author: 'Knovete Team',
     readMins: 9,
     tag: 'Career',
     featured: true,
@@ -83,7 +83,7 @@ export const posts: Post[] = [
     excerpt:
       'Tutorial hell is not a motivation problem — it is a feedback problem. Here is what to do instead, starting today.',
     date: '2026-07-18',
-    author: 'Knovate Team',
+    author: 'Knovete Team',
     readMins: 6,
     tag: 'Learning',
     courses: ['java-development', 'sql'],
@@ -112,7 +112,7 @@ export const posts: Post[] = [
       { type: 'note', text: 'Keep a "things that caught me" file. Reviewing that file before an interview is more useful than re-reading any textbook, because it is a record of your actual gaps, not generic ones.' },
 
       { type: 'h2', text: 'How our programs are built around this' },
-      { type: 'p', text: 'Every Knovate module ends with practice you cannot passively watch: coding problems graded automatically in the browser, module quizzes, and assignments written in a real editor. When your code fails a test case, you get the one thing a video cannot give you — immediate, specific feedback while the concept is still fresh.' },
+      { type: 'p', text: 'Every Knovete module ends with practice you cannot passively watch: coding problems graded automatically in the browser, module quizzes, and assignments written in a real editor. When your code fails a test case, you get the one thing a video cannot give you — immediate, specific feedback while the concept is still fresh.' },
     ],
   },
 
@@ -122,7 +122,7 @@ export const posts: Post[] = [
     excerpt:
       'What a hiring manager sees in the first ten seconds, why most fresher CVs fail, and how to build proof instead of claims.',
     date: '2026-07-02',
-    author: 'Knovate Team',
+    author: 'Knovete Team',
     readMins: 8,
     tag: 'Career',
     courses: ['full-stack', 'testing'],
@@ -160,7 +160,7 @@ export const posts: Post[] = [
       { type: 'p', text: 'And keep going after rejections that arrive with no feedback. Most of them are about headcount, timing or a stronger match, not about you being unqualified.' },
 
       { type: 'h2', text: 'Where we help' },
-      { type: 'p', text: 'Knovate learners get placement support built into their track: resume review, mock interviews, technical practice and introductions to our hiring partners. The work still has to be yours — but you do not have to guess at what good looks like.' },
+      { type: 'p', text: 'Knovete learners get placement support built into their track: resume review, mock interviews, technical practice and introductions to our hiring partners. The work still has to be yours — but you do not have to guess at what good looks like.' },
     ],
   },
 
@@ -170,7 +170,7 @@ export const posts: Post[] = [
     excerpt:
       'Joins, GROUP BY, subqueries and window functions — the small set of SQL that shows up again and again, with the traps.',
     date: '2026-08-20',
-    author: 'Knovate Team',
+    author: 'Knovete Team',
     readMins: 8,
     tag: 'Interview Prep',
     courses: ['sql'],
@@ -214,7 +214,7 @@ export const posts: Post[] = [
     excerpt:
       'You do not need a machine learning PhD to build with LLMs. Here is the shortlist that matters, and the hype you can skip.',
     date: '2026-09-05',
-    author: 'Knovate Team',
+    author: 'Knovete Team',
     readMins: 9,
     tag: 'AI',
     courses: ['genai'],
@@ -264,7 +264,7 @@ export const posts: Post[] = [
     excerpt:
       'Automation is not the end of manual testing — it is a second skill on top of it. How to make the move without starting over.',
     date: '2026-08-12',
-    author: 'Knovate Team',
+    author: 'Knovete Team',
     readMins: 7,
     tag: 'Career',
     courses: ['testing'],
@@ -309,7 +309,7 @@ export const posts: Post[] = [
     excerpt:
       'Java, JavaScript, Python or Go — an honest comparison for the Indian job market, and why the choice matters less than you think.',
     date: '2026-09-18',
-    author: 'Knovate Team',
+    author: 'Knovete Team',
     readMins: 7,
     tag: 'Learning',
     courses: ['java-development', 'frontend', 'golang'],

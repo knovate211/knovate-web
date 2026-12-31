@@ -11,9 +11,9 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-ink/5 bg-[#faf6ef]/90 backdrop-blur">
       <div className="mx-auto flex max-w-[1360px] items-center justify-between px-5 py-3.5 md:px-10">
-        <Link href="/" className="flex items-center" aria-label="Knovate home">
+        <Link href="/" className="flex items-center" aria-label="Knovete home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/knovate-logo.svg" alt="Knovate" className="h-11 w-auto" />
+          <img src="/brand/knovete-logo.svg" alt="Knovete" className="h-14 w-auto" />
         </Link>
         <nav className="hidden items-center gap-9 md:flex">
           {site.nav.map((n) => (

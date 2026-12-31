@@ -45,7 +45,7 @@ export const ArrowRight = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base({ width: 16, height: 16, strokeWidth: 2, ...p })}><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 );
 
-/** The Knovate mark: the graduation cap over the amber K (matches /brand/knovate-mark.svg). */
+/** The Knovete mark: the graduation cap over the amber K (matches /brand/knovete-mark.svg). */
 export function LogoMark({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="8 -2 108 112" className={className} aria-hidden>

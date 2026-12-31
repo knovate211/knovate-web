@@ -5,7 +5,7 @@ import qrcode from 'qrcode-generator';
 import { courseSummary } from './courseSummaries';
 
 /**
- * Knovate certificate (design A, QR footer row): an A4-landscape page drawn at
+ * Knovete certificate (design A, QR footer row): an A4-landscape page drawn at
  * 1123×794 CSS px (A4 at 96 dpi) and scaled to fit its container, so the
  * preview, the full view and the printed page are the same drawing.
  *
@@ -83,7 +83,7 @@ const MONO = 'ui-monospace, Menlo, Consolas, monospace';
 
 const CertificateA: React.FC<CertificateAProps> = ({
   holderName, title, scorePercent = 0, issuedAt, credentialId,
-  verifyUrl = 'https://knovate.com/verify', verifyLabel = 'knovate.com/verify',
+  verifyUrl = 'https://knovete.com/verify', verifyLabel = 'knovete.com/verify',
   revoked = false, kind = 'exam', description, width, className,
 }) => {
   useCertFonts();
@@ -148,24 +148,25 @@ const CertificateA: React.FC<CertificateAProps> = ({
               </div>
             )}
 
-            <svg width="200" height="58" viewBox="8 -2 452 132" role="img" aria-label="Knovate">
+            <svg width="200" height="75" viewBox="8 -2 452 170" role="img" aria-label="Knovete — Learn, Innovate, Evolve">
               <polygon points="14,14 56,0 98,14 56,28" fill={INK} />
               <polygon points="34,21 56,28 78,21 78,30 56,37 34,30" fill={INK} />
               <line x1="20" y1="16" x2="20" y2="40" stroke={INK} strokeWidth="2.5" />
               <rect x="17" y="38" width="6" height="10" rx="1.5" fill={INK} />
               {k}
-              <text x="106" y="106" fontFamily="Poppins, 'Segoe UI', Helvetica, Arial, sans-serif" fontSize="92" fontWeight="700" letterSpacing="-2" fill={INK}>novate</text>
+              <text x="106" y="106" fontFamily="Poppins, 'Segoe UI', Helvetica, Arial, sans-serif" fontSize="92" fontWeight="700" letterSpacing="-2" fill={INK}>novete</text>
               <path d="M150 126 Q290 100 446 114" fill="none" stroke={`url(#${g('s')})`} strokeWidth="5" strokeLinecap="round" />
+              <text x="234" y="160" textAnchor="middle" fontFamily="Poppins, 'Segoe UI', Helvetica, Arial, sans-serif" fontSize="20" fontWeight="600" letterSpacing="4" fill="#b5701f">LEARN · INNOVATE · EVOLVE</text>
             </svg>
 
-            <div style={{ marginTop: 24, fontSize: 13, fontWeight: 600, letterSpacing: '.32em', color: '#b5701f' }}>
+            <div style={{ marginTop: 7, fontSize: 13, fontWeight: 600, letterSpacing: '.32em', color: '#b5701f' }}>
               {course ? 'CERTIFICATE OF COMPLETION' : 'CERTIFICATE OF ACHIEVEMENT'}
             </div>
             <div style={{ marginTop: 20, fontSize: 15, color: MUTED }}>This certifies that</div>
             <div style={{ marginTop: 6, fontFamily: SERIF, fontSize: holderName.length > 26 ? 46 : 58, fontWeight: 500, lineHeight: 1.1, maxWidth: 900, overflowWrap: 'anywhere' }}>{holderName}</div>
             <div style={{ width: 360, height: 1, background: '#e0cba8', marginTop: 10 }} />
             <div style={{ marginTop: 18, fontSize: 15, color: MUTED }}>
-              {course ? 'has successfully completed the Knovate course' : 'has passed the proctored Knovate certification exam in'}
+              {course ? 'has successfully completed the Knovete course' : 'has passed the proctored Knovete certification exam in'}
             </div>
             <div style={{ marginTop: 8, fontFamily: SERIF, fontSize: title.length > 40 ? 24 : 30, fontWeight: 700, maxWidth: 900 }}>{title}</div>
             {summary && (
@@ -180,13 +181,13 @@ const CertificateA: React.FC<CertificateAProps> = ({
 
             <div style={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', alignItems: 'end', gap: 24 }}>
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 6, textAlign: 'left' }}>
-                <div style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 22 }}>Knovate</div>
+                <div style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 22 }}>Knovete</div>
                 <div style={{ width: 200, height: 1, background: INK }} />
-                <div style={{ fontSize: 13, fontWeight: 600 }}>Knovate Certification Board</div>
-                <div style={{ fontSize: 12, color: MUTED }}>Issued digitally by Knovate</div>
+                <div style={{ fontSize: 13, fontWeight: 600 }}>Knovete Certification Board</div>
+                <div style={{ fontSize: 12, color: MUTED }}>Issued digitally by Knovete</div>
               </div>
               <div style={{ display: 'flex', justifyContent: 'center' }}>
-                <svg width="122" height="122" viewBox="0 0 128 128" role="img" aria-label="Knovate seal">
+                <svg width="122" height="122" viewBox="0 0 128 128" role="img" aria-label="Knovete seal">
                   <polygon points="64,4 116,34 116,94 64,124 12,94 12,34" fill="#fffdf9" stroke={GOLD} strokeWidth="4" />
                   <polygon points="64,14 107,39 107,89 64,114 21,89 21,39" fill="none" stroke="#e0cba8" strokeWidth="1.5" />
                   {/* The mark sits in the upper part of the seal and the label below it,

@@ -274,7 +274,7 @@ export async function checkCredential(id: string): Promise<CredentialCheck> {
 // /r/<code>, and travels with the next checkout. The discount it earns is
 // priced by the server, never here.
 
-export const REFERRAL_COOKIE = 'knovate_ref';
+export const REFERRAL_COOKIE = 'knovete_ref';
 
 export interface ReferralConfig {
   active: boolean;
@@ -351,6 +351,6 @@ export const recordReferralClick = (code: string, path: string) =>
 /** The code this visitor arrived with, if any. Read on the client only. */
 export function heldReferralCode(): string {
   if (typeof document === 'undefined') return '';
-  const match = document.cookie.match(/(?:^|;\s*)knovate_ref=([^;]+)/);
+  const match = document.cookie.match(/(?:^|;\s*)knovete_ref=([^;]+)/);
   return match ? decodeURIComponent(match[1]).toUpperCase() : '';
 }

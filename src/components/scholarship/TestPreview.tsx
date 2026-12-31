@@ -39,7 +39,7 @@ export default function TestPreview() {
         <div className="flex gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-[#e8a598]" /><span className="h-2.5 w-2.5 rounded-full bg-[#ecc98a]" /><span className="h-2.5 w-2.5 rounded-full bg-[#a9c4a0]" />
         </div>
-        <span className="text-xs font-semibold text-muted">Knovate scholarship test</span>
+        <span className="text-xs font-semibold text-muted">Knovete scholarship test</span>
         <span className="rounded-md bg-ink px-2 py-0.5 font-mono text-xs text-cream">{scene === 'mcq' ? '52:10' : scene === 'code' ? '31:45' : scene === 'tests' ? '30:58' : '00:00'}</span>
       </div>
 

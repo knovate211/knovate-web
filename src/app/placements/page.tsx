@@ -15,7 +15,7 @@ import {
 export const metadata: Metadata = pageMeta({
   title: 'Placement Support: Resume, Mock Interviews & Hiring Partners',
   description:
-    'How Knovate helps you get hired: resume reviews, mock interviews, technical practice and introductions to hiring partners, alongside your program.',
+    'How Knovete helps you get hired: resume reviews, mock interviews, technical practice and introductions to hiring partners, alongside your program.',
   path: '/placements',
 });
 
@@ -68,7 +68,7 @@ const timeline = [
   { when: 'Ready to apply', t: 'Meet companies', d: 'Introductions to hiring partners, prep for each company, and a mentor until you are placed.' },
 ];
 
-// What a Knovate mock interview looks like.
+// What a Knovete mock interview looks like.
 const rounds = [
   { n: '01', t: 'Coding round', d: 'Solve a problem while talking through your approach, the way screening rounds work.' },
   { n: '02', t: 'Project deep-dive', d: 'Explain a project you built: the choices you made, what broke and how you fixed it.' },

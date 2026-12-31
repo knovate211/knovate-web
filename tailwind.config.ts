@@ -1,6 +1,6 @@
 import type { Config } from 'tailwindcss';
 
-// Knovate brand palette — cream/tan/terracotta with dark-brown ink, mirrored
+// Knovete brand palette — cream/tan/terracotta with dark-brown ink, mirrored
 // from the platform login screen.
 const config: Config = {
   content: ['./src/**/*.{ts,tsx,mdx}'],

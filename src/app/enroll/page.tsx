@@ -6,7 +6,7 @@ import EnrollForm from '@/components/enroll/EnrollForm';
 export const metadata: Metadata = pageMeta({
   title: 'Enroll Online — Secure Payment',
   description:
-    'Join a Knovate program in minutes. Choose your program, pay securely by UPI, card or net banking, and get your login straight away.',
+    'Join a Knovete program in minutes. Choose your program, pay securely by UPI, card or net banking, and get your login straight away.',
   path: '/enroll',
 });
 

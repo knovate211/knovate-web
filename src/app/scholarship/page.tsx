@@ -14,10 +14,10 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
 
 export const metadata: Metadata = {
   title: 'Scholarship',
-  description: `Earn up to ${slabs[0].awardPercent}% off any Knovate career track. Sit a ${testFormat.durationMinutes}-minute test of aptitude and live coding — free to apply, result the same day.`,
+  description: `Earn up to ${slabs[0].awardPercent}% off any Knovete career track. Sit a ${testFormat.durationMinutes}-minute test of aptitude and live coding — free to apply, result the same day.`,
   alternates: { canonical: '/scholarship' },
   openGraph: {
-    title: `Knovate Scholarship — up to ${slabs[0].awardPercent}% off your program`,
+    title: `Knovete Scholarship — up to ${slabs[0].awardPercent}% off your program`,
     description: `A ${testFormat.durationMinutes}-minute test decides it. Free to apply, no documents, result the same day.`,
     url: `${siteUrl}/scholarship`,
   },
@@ -44,7 +44,7 @@ export default function ScholarshipPage() {
       <section className="bg-gradient-to-b from-[#f7efe2] to-[#faf6ef]">
         <div className="mx-auto grid max-w-content items-center gap-12 px-5 py-14 md:px-8 lg:grid-cols-[1fr_1fr] lg:py-20">
           <div>
-            <Eyebrow>Knovate Scholarship</Eyebrow>
+            <Eyebrow>Knovete Scholarship</Eyebrow>
             <h1 className="font-serif text-4xl font-semibold leading-[1.08] text-ink md:text-[56px]">
               Let your ability decide what you pay
             </h1>

@@ -9,7 +9,7 @@ import { getReferralConfig, type ReferralConfig } from '@/lib/api';
 export const metadata: Metadata = pageMeta({
   title: 'Refer a Friend and Earn',
   description:
-    'Share Knovate with a friend. They get a discount on their first program or certification exam, and you get paid by UPI when they enrol.',
+    'Share Knovete with a friend. They get a discount on their first program or certification exam, and you get paid by UPI when they enrol.',
   path: '/referrals',
 });
 

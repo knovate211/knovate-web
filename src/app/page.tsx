@@ -18,9 +18,9 @@ import {
 } from '@/components/home/Icons';
 
 // The home page carries the brand term plus what we actually sell, because it
-// is the page that ranks for "knovate" and the one shared most often.
+// is the page that ranks for "knovete" and the one shared most often.
 export const metadata: Metadata = {
-  title: 'Knovate — Mentor-Led Tech Programs with Placement Support',
+  title: 'Knovete — Mentor-Led Tech Programs with Placement Support',
   description:
     'Learn Full Stack, Java, SQL, GenAI and more with mentors, real projects and placement support. Scholarships available, and certification exams you can verify.',
   alternates: { canonical: SITE_URL },
@@ -56,7 +56,7 @@ function HeroVisual() {
     <div className="relative mx-auto w-full max-w-[520px]">
       <div className="absolute -inset-6 rounded-[40px] bg-[#f3dfbf]/60" aria-hidden />
       <div className="relative rounded-3xl bg-white p-6 shadow-[0_24px_60px_-20px_rgba(60,40,10,0.25)] md:p-8">
-        <p className="text-xs font-bold uppercase tracking-[0.15em] text-gold-dark">Your path with Knovate</p>
+        <p className="text-xs font-bold uppercase tracking-[0.15em] text-gold-dark">Your path with Knovete</p>
         <ol className="mt-5 space-y-4">
           {journey.map(({ t, d, Icon }, i) => (
             <li key={t} className="flex items-center gap-4">
@@ -99,7 +99,7 @@ export default function Home() {
           <div>
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-gold-dark">Skills today. Opportunities tomorrow.</p>
             <h1 className="font-serif text-[44px] font-bold leading-[1.05] tracking-tight text-ink md:text-[64px]">
-              Learn. Build. Grow.<br />With Knovate.
+              Learn. Build. Grow.<br />With Knovete.
             </h1>
             <p className="mt-6 max-w-[520px] text-[17px] leading-relaxed text-muted">
               Mentor-led tech programs with real projects and placement support, so you finish with
@@ -140,7 +140,7 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Popular programs + Why Knovate */}
+        {/* Popular programs + Why Knovete */}
         <div className="mx-auto grid max-w-[1360px] items-center gap-6 px-5 pb-16 md:px-10 lg:grid-cols-[1.1fr_1.6fr_0.95fr]">
           <div className="lg:pr-8">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-gold-dark">Popular programs</p>
@@ -179,7 +179,7 @@ export default function Home() {
             <svg className="absolute right-3 top-12 h-14 w-12 text-gold" viewBox="0 0 48 56" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden>
               <path d="M30 4c2 10-4 18-14 20M28 28c8-4 16-2 18 4M30 30c-2 8-6 14-10 20" />
             </svg>
-            <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.2em] text-gold-dark">Why Knovate?</p>
+            <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.2em] text-gold-dark">Why Knovete?</p>
             <h2 className="font-serif text-[28px] font-bold leading-tight text-ink">Your goals.<br />Our mission.</h2>
             <p className="mt-4 text-[13px] leading-relaxed text-muted">
               We&apos;re not just another online learning platform. We&apos;re your partner in building a successful tech career.

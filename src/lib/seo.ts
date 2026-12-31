@@ -10,7 +10,7 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:30
  * on the deploy-preview domain. Without one, those are competing copies.
  *
  * `title` must NOT include the brand: the layout's title template appends
- * " · Knovate" already, and a title that repeats it wastes the ~60 characters
+ * " · Knovete" already, and a title that repeats it wastes the ~60 characters
  * Google shows.
  */
 export function pageMeta({

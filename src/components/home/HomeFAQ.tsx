@@ -5,7 +5,7 @@ import { maxScholarship } from '@/data/pricing';
 
 export const homeFaqs = [
   {
-    q: 'Why should I choose Knovate?',
+    q: 'Why should I choose Knovete?',
     a: 'You learn from mentors who work in the industry, build real projects in every program, get your doubts cleared in live sessions, and get placement support when you are ready to apply. It is practical skills, not just theory, with support at every step.',
   },
   {
@@ -14,7 +14,7 @@ export const homeFaqs = [
   },
   {
     q: 'Will I receive a certificate?',
-    a: 'Yes. Pass the Knovate certification exam and your certificate is issued instantly. Every certificate has a credential ID and a public page on knovate.com, so employers can check it is genuine.',
+    a: 'Yes. Pass the Knovete certification exam and your certificate is issued instantly. Every certificate has a credential ID and a public page on knovete.com, so employers can check it is genuine.',
   },
   {
     q: 'Are the programs beginner-friendly?',
@@ -22,7 +22,7 @@ export const homeFaqs = [
   },
   {
     q: 'Are scholarships available?',
-    a: `Yes. Take the Knovate scholarship test and you can get up to ${maxScholarship}% off your program fee, depending on your score.`,
+    a: `Yes. Take the Knovete scholarship test and you can get up to ${maxScholarship}% off your program fee, depending on your score.`,
   },
 ];
 

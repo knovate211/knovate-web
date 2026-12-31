@@ -93,7 +93,7 @@ const compare = [
 const uses = [
   { t: 'Lateral hiring', d: 'Filter applicants before the first interview, so your engineers only meet people who can code.' },
   { t: 'Campus drives', d: 'Test a whole batch in one sitting — a different paper for each student, proctored in every browser.' },
-  { t: 'Hire Knovate learners', d: 'Test our trained learners directly. Certified candidates come with a verifiable credential.' },
+  { t: 'Hire Knovete learners', d: 'Test our trained learners directly. Certified candidates come with a verifiable credential.' },
 ];
 
 const faqs = [
@@ -117,7 +117,7 @@ export default function HirePage() {
       <section className="bg-sand">
         <div className="mx-auto flex max-w-content flex-wrap items-center gap-14 px-6 pb-20 pt-16 md:pt-20">
           <div className="flex min-w-0 flex-[1_1_460px] flex-col gap-5">
-            <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-terracotta">Knovate for hiring teams</p>
+            <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-terracotta">Knovete for hiring teams</p>
             <h1 className="font-serif text-4xl font-semibold leading-[1.05] text-ink md:text-[54px]">
               Interview only the developers who can actually code.
             </h1>
@@ -180,7 +180,7 @@ export default function HirePage() {
         {/* Problem → answer */}
         <section className="pt-[72px]">
           <H2>First-round screening, without the guesswork</H2>
-          <p className="mb-7 mt-2 text-muted">Three problems every tech hiring team knows — and what changes with Knovate.</p>
+          <p className="mb-7 mt-2 text-muted">Three problems every tech hiring team knows — and what changes with Knovete.</p>
           <div className="grid gap-4 md:grid-cols-3">
             {problems.map((x) => (
               <div key={x.p} className="overflow-hidden rounded-2xl border border-ink/10 bg-[#fffdf9]">
@@ -189,7 +189,7 @@ export default function HirePage() {
                   <p className="mt-1.5 text-[17px] font-semibold text-ink">{x.p}</p>
                 </div>
                 <div className="bg-[#f6faf4] px-6 py-5">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#35552f]">With Knovate</p>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#35552f]">With Knovete</p>
                   <p className="mt-1.5 text-[15px] leading-relaxed text-ink/85">{x.a}</p>
                 </div>
               </div>
@@ -314,14 +314,14 @@ export default function HirePage() {
 
         {/* Comparison */}
         <section className="mx-auto max-w-[930px] pt-16">
-          <H2 className="mb-6 text-center">CV screening vs a Knovate test</H2>
+          <H2 className="mb-6 text-center">CV screening vs a Knovete test</H2>
           <div className="overflow-x-auto rounded-2xl border border-ink/10 bg-[#fffdf9]">
             <table className="w-full min-w-[560px] text-[15px]">
               <thead>
                 <tr className="text-left text-[13px] font-semibold">
                   <th className="px-6 py-4"><span className="sr-only">Criterion</span></th>
                   <th className="px-4 py-4 text-muted">CV screening</th>
-                  <th className="bg-[#fbf3e6] px-6 py-4 text-[#8a5212]">Knovate test</th>
+                  <th className="bg-[#fbf3e6] px-6 py-4 text-[#8a5212]">Knovete test</th>
                 </tr>
               </thead>
               <tbody>

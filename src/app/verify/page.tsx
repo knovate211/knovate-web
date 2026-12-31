@@ -4,9 +4,9 @@ import Section, { Eyebrow, Heading } from '@/components/Section';
 import VerifyLookup from '@/components/certification/VerifyLookup';
 
 export const metadata: Metadata = pageMeta({
-  title: 'Verify a Knovate Certificate',
+  title: 'Verify a Knovete Certificate',
   description:
-    'Check whether a Knovate certificate is genuine. Enter the credential ID printed on the certificate to see the holder, exam and issue date.',
+    'Check whether a Knovete certificate is genuine. Enter the credential ID printed on the certificate to see the holder, exam and issue date.',
   path: '/verify',
 });
 

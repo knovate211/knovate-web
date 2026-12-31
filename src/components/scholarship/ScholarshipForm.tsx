@@ -28,7 +28,7 @@ import { courses } from '@/data/courses';
  * Only what the confirmation page needs to say goes into sessionStorage.
  */
 
-export const HANDOFF_KEY = 'knovate.scholarship.handoff';
+export const HANDOFF_KEY = 'knovete.scholarship.handoff';
 
 const field =
   'w-full rounded-lg border border-ink/15 bg-white px-4 py-2.5 text-ink outline-none focus:border-gold focus:ring-2 focus:ring-gold/30';

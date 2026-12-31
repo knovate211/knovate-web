@@ -24,7 +24,7 @@ export default function BlogPage() {
       <Eyebrow>Blog & Resources</Eyebrow>
       <Heading as="h1">Learn, grow, get hired</Heading>
       <p className="mt-3 max-w-2xl text-muted">
-        Practical writing from the Knovate team — roadmaps, interview preparation and honest advice
+        Practical writing from the Knovete team — roadmaps, interview preparation and honest advice
         about building a career in tech. No hype, no shortcuts that do not exist.
       </p>
 

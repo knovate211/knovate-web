@@ -7,7 +7,7 @@ import { Block, LEGAL, List, Mail, Para, SubBlock, Term } from '@/components/Pol
 export const metadata: Metadata = pageMeta({
   title: 'Terms and Conditions',
   description:
-    'The terms and conditions for using Knovate: who owns program content and your work, acceptable use of the platform, use of the AI mentor, limits of liability, and what happens if the rules are broken.',
+    'The terms and conditions for using Knovete: who owns program content and your work, acceptable use of the platform, use of the AI mentor, limits of liability, and what happens if the rules are broken.',
   path: '/terms',
 });
 
@@ -27,8 +27,8 @@ export default function TermsPage() {
         <div className="max-w-3xl space-y-10">
           <Block n={1} title="Intellectual Property">
             <Para label="Our content">
-              All program content, including videos, notes, problems, tests, solutions, and software, along with the Knovate
-              name, logo, and branding, is owned by Knovate or its licensors and is protected by applicable intellectual
+              All program content, including videos, notes, problems, tests, solutions, and software, along with the Knovete
+              name, logo, and branding, is owned by Knovete or its licensors and is protected by applicable intellectual
               property laws.
             </Para>
             <Para label="Your licence">
@@ -41,17 +41,17 @@ export default function TermsPage() {
               .
             </Para>
             <Para label="Your work">
-              You own the code, projects, and other work you create. You grant Knovate a limited licence to host, run, and
+              You own the code, projects, and other work you create. You grant Knovete a limited licence to host, run, and
               review that work for the purposes of providing the program, mentoring, grading, and support.
             </Para>
             <Para label="Feedback">
-              If you give us suggestions or feedback, we may use them to improve Knovate without owing you anything.
+              If you give us suggestions or feedback, we may use them to improve Knovete without owing you anything.
             </Para>
           </Block>
 
           <div id="acceptable-use" className="scroll-mt-24">
             <Block n={2} title="Acceptable Use">
-              <p>To keep Knovate safe and fair for every learner, you agree not to:</p>
+              <p>To keep Knovete safe and fair for every learner, you agree not to:</p>
               <List>
                 <Term label="Misuse content">
                   copy, record, download, resell, distribute, or publicly share program videos, problems, tests, solutions,
@@ -120,12 +120,12 @@ export default function TermsPage() {
 
           <Block n={4} title="Limitation of Liability">
             <Para label="Our services">
-              We provide Knovate with reasonable care and skill, but on an &ldquo;as available&rdquo; basis. We do not
+              We provide Knovete with reasonable care and skill, but on an &ldquo;as available&rdquo; basis. We do not
               guarantee uninterrupted or error-free service, or any particular outcome, such as exam results, certification,
               a job, or income.
             </Para>
             <Para label="Liability cap">
-              To the extent the law allows, Knovate&apos;s total liability for all claims relating to a program or service is
+              To the extent the law allows, Knovete&apos;s total liability for all claims relating to a program or service is
               limited to the fees you paid for that program or service in the 12 months before the event that led to the
               claim.
             </Para>
@@ -181,12 +181,12 @@ export default function TermsPage() {
                 <span className="font-semibold text-ink">Support:</span> <Mail />
               </li>
               <li>
-                <span className="font-semibold text-ink">Privacy queries:</span> <Mail address="privacy@knovate.com" />
+                <span className="font-semibold text-ink">Privacy queries:</span> <Mail address="privacy@knovete.com" />
               </li>
               <li>
                 <span className="font-semibold text-ink">Grievance Officer:</span>{' '}
                 {LEGAL.grievanceOfficer && <>{LEGAL.grievanceOfficer}, </>}
-                <Mail address="grievance@knovate.com" />
+                <Mail address="grievance@knovete.com" />
               </li>
               {LEGAL.entityName && LEGAL.address && LEGAL.gstin && (
                 <li>

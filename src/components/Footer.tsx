@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-content gap-10 px-5 py-14 md:grid-cols-4">
         <div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/knovate-logo.svg" alt="Knovate" className="h-12 w-auto" />
+          <img src="/brand/knovete-logo.svg" alt="Knovete" className="h-16 w-auto" />
           <p className="mt-3 max-w-xs text-sm text-muted">{site.tagline}. Mentor-led tech education built around real practice.</p>
         </div>
         <div>
@@ -44,7 +44,7 @@ export default function Footer() {
       </div>
       <div className="border-t border-ink/10">
         <div className="mx-auto max-w-content px-5 py-5 text-sm text-muted">
-          © {new Date().getFullYear()} Knovate. All rights reserved.
+          © {new Date().getFullYear()} Knovete. All rights reserved.
         </div>
       </div>
     </footer>

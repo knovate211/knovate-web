@@ -4,7 +4,7 @@ import ReferralStatusLookup from '@/components/referral/ReferralStatusLookup';
 
 export const metadata: Metadata = {
   title: 'Check your referrals',
-  description: 'See how your Knovate referrals are doing and what has been paid.',
+  description: 'See how your Knovete referrals are doing and what has been paid.',
   // Personal, and reachable only by someone who holds both the code and the
   // matching email — nothing here belongs in a search index.
   robots: { index: false, follow: false },

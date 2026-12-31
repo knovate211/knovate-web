@@ -49,7 +49,7 @@ export default async function CertificationExamPage({ params }: { params: { slug
     name: `${exam.title} certification exam`,
     description: exam.summary,
     url: `${SITE_URL}/certifications/${exam.slug}`,
-    provider: { '@type': 'EducationalOrganization', name: 'Knovate', url: SITE_URL },
+    provider: { '@type': 'EducationalOrganization', name: 'Knovete', url: SITE_URL },
     offers: {
       '@type': 'Offer',
       price: exam.priceRupees,

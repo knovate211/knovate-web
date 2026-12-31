@@ -1,9 +1,9 @@
 export const site = {
-  name: 'Knovate',
+  name: 'Knovete',
   tagline: 'Learning grows with the right people',
   description:
-    'Knovate is a mentor-led tech learning platform — master Full-Stack, Java, SQL, GenAI and more with hands-on projects, real practice, and placement support.',
-  email: 'hello@knovate.com',
+    'Knovete is a mentor-led tech learning platform — master Full-Stack, Java, SQL, GenAI and more with hands-on projects, real practice, and placement support.',
+  email: 'hello@knovete.com',
   phone: '+91 98765 43210',
   location: 'Bengaluru, India',
   socials: {

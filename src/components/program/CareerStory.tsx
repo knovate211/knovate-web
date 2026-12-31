@@ -220,7 +220,7 @@ export default function CareerStory({ interval = 3600 }: { interval?: number }) 
       className="w-full"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      aria-label="Your path at Knovate: learn from mentors, practise, build projects, mock interviews, real interviews, get hired"
+      aria-label="Your path at Knovete: learn from mentors, practise, build projects, mock interviews, real interviews, get hired"
     >
       <div className="relative overflow-hidden rounded-3xl bg-[#fbf6ee] shadow-[0_24px_60px_-28px_rgba(60,40,10,0.45)] ring-1 ring-[#eadcc4]">
         <span className="absolute left-4 top-4 z-10 rounded-full bg-white/90 px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-gold-dark shadow-sm">

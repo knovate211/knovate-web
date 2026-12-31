@@ -14,7 +14,7 @@ import {
 } from '@/lib/api';
 import { loadCashfree, openCashfreeCheckout, returnedOrderId } from '@/lib/cashfree';
 
-export const ENROLL_HANDOFF_KEY = 'knovate.enroll.result';
+export const ENROLL_HANDOFF_KEY = 'knovete.enroll.result';
 
 const field =
   'w-full rounded-lg border border-ink/15 bg-white px-4 py-2.5 text-ink outline-none focus:border-gold focus:ring-2 focus:ring-gold/30';
@@ -177,7 +177,7 @@ export default function EnrollForm({ defaultCourse = '' }: { defaultCourse?: str
 
         <label className="flex items-start gap-3 text-sm text-muted">
           <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-1 accent-[#c98a3a]" />
-          <span>I agree to Knovate&apos;s terms, and understand the fee is a one-time payment for the selected program.</span>
+          <span>I agree to Knovete&apos;s terms, and understand the fee is a one-time payment for the selected program.</span>
         </label>
       </div>
 

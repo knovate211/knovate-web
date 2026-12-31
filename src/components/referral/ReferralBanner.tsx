@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { heldReferralCode, resolveReferralCode } from '@/lib/api';
 
-const DISMISS_KEY = 'knovate.ref.banner.dismissed';
+const DISMISS_KEY = 'knovete.ref.banner.dismissed';
 
 /**
  * "Asha sent you — your discount applies at checkout."

@@ -57,3 +57,108 @@ body { background: #f7f3ec; color: #2b2620; }
 @media (prefers-reduced-motion: reduce) {
   .knv-type, .knv-pick, .knv-grow { animation: none; clip-path: none; transform: none; }
 }
+
+/* Skills arc carousel (ArcCarousel.tsx). The ring is rotated from JS with a
+   single transform; each card sits on it at --a degrees, so it stays tangent
+   to the curve. Sizes come from the --arc-* variables the component sets. */
+.knv-arc {
+  --r: var(--arc-r);
+  --cw: var(--arc-cw);
+  --ch: calc(var(--cw) * 1.36);
+  position: relative;
+  overflow: hidden;
+  height: calc(var(--r) + var(--ch) / 2 + 28px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 48%, transparent 94%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 48%, transparent 94%);
+}
+.knv-arc-ring { position: absolute; left: 50%; bottom: 0; width: 0; height: 0; will-change: transform; }
+.knv-arc-card {
+  position: absolute;
+  left: calc(var(--cw) / -2);
+  top: calc(var(--ch) / -2);
+  width: var(--cw);
+  height: var(--ch);
+  padding: 0;
+  border: 0;
+  background: #fff;
+  border-radius: 5px 10px 10px 5px;
+  text-align: center;
+  cursor: pointer;
+  perspective: 800px;
+  box-shadow: 0 14px 22px -10px rgba(60, 40, 10, 0.45), 0 2px 4px rgba(60, 40, 10, 0.12);
+  transform: rotate(var(--a)) translateY(calc(var(--r) * -1)) scale(var(--s, 1));
+  transition: transform 0.45s ease, box-shadow 0.45s ease;
+}
+.knv-arc-card[data-open='true'] { --s: 1.08; z-index: 5; box-shadow: 0 22px 30px -12px rgba(60, 40, 10, 0.5); }
+.knv-arc-stage { position: absolute; inset: 0 0 28px 0; display: block; border-radius: 5px 10px 0 0; }
+.knv-arc-page {
+  position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center;
+  background: #fbf6ee; border-radius: 5px 10px 0 0; overflow: hidden;
+}
+.knv-arc-char { display: block; width: 78%; height: 66%; }
+.knv-arc-bubble {
+  position: absolute; left: 50%; top: 9%; white-space: nowrap;
+  padding: 4px 10px; border-radius: 12px; background: #e3b04b; color: #2b2620;
+  font: 700 11px/1.2 var(--font-sans), system-ui, sans-serif;
+  opacity: 0; transform: translateX(-50%) scale(0.6); transform-origin: 50% 100%;
+  transition: opacity 0.25s ease 0.15s, transform 0.3s ease 0.15s;
+}
+.knv-arc-bubble::after {
+  content: ''; position: absolute; left: 50%; bottom: -4px; width: 8px; height: 8px;
+  background: #e3b04b; transform: translateX(-50%) rotate(45deg);
+}
+.knv-arc-card[data-open='true'] .knv-arc-bubble { opacity: 1; transform: translateX(-50%) scale(1); }
+.knv-arc-cover {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  border-radius: 5px 10px 0 0; overflow: hidden;
+  transform-origin: left center;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  transition: transform 0.7s cubic-bezier(0.4, 0.1, 0.2, 1);
+}
+.knv-arc-card[data-open='true'] .knv-arc-cover { transform: rotateY(-172deg); }
+.knv-arc-spine {
+  position: absolute; inset: 0 auto 0 0; width: 11px;
+  background: rgba(0, 0, 0, 0.22); box-shadow: inset -2px 0 0 rgba(255, 255, 255, 0.18);
+}
+.knv-arc-icon { display: block; width: 42%; aspect-ratio: 1; margin-left: 8px; color: rgba(255, 255, 255, 0.95); }
+.knv-arc-label {
+  position: absolute; inset: auto 0 0 0; height: 28px; display: flex; align-items: center; justify-content: center;
+  padding: 0 6px; background: #fff; border-radius: 0 0 10px 5px; border-top: 1px solid rgba(43, 38, 32, 0.08);
+  color: #2b2620; font: 600 11px/1.1 var(--font-sans), system-ui, sans-serif; white-space: nowrap;
+}
+@media (max-width: 639px) {
+  .knv-arc { --r: var(--arc-r-sm); --cw: var(--arc-cw-sm); }
+  /* fewer cards: drop the repeat slots, each card shows once */
+  .knv-arc-dense .knv-arc-card:nth-child(even) { display: none; }
+  .knv-arc-label, .knv-arc-bubble { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .knv-arc-card { transition: none; }
+  /* the cover fades instead of swinging open */
+  .knv-arc-cover { transition: opacity 0.3s ease; }
+  .knv-arc-card[data-open='true'] .knv-arc-cover { transform: none; opacity: 0; }
+  .knv-arc-bubble { transition: opacity 0.2s ease; transform: translateX(-50%); }
+}
+
+/* Stack tower hero v2 (StackTowerHero.tsx): 10s loop, layers drop in, character and pills pop. */
+@keyframes knv-tw-b0 { 0%,4% { opacity: 0; transform: translateY(-260px); animation-timing-function: cubic-bezier(.3,.7,.4,1); } 10% { opacity: 1; transform: translateY(8px); } 12% { transform: translateY(0); } 90% { opacity: 1; transform: none; } 96%,100% { opacity: 0; transform: none; } }
+@keyframes knv-tw-b1 { 0%,14% { opacity: 0; transform: translateY(-260px); animation-timing-function: cubic-bezier(.3,.7,.4,1); } 20% { opacity: 1; transform: translateY(8px); } 22% { transform: translateY(0); } 90% { opacity: 1; transform: none; } 96%,100% { opacity: 0; transform: none; } }
+@keyframes knv-tw-b2 { 0%,24% { opacity: 0; transform: translateY(-260px); animation-timing-function: cubic-bezier(.3,.7,.4,1); } 30% { opacity: 1; transform: translateY(8px); } 32% { transform: translateY(0); } 90% { opacity: 1; transform: none; } 96%,100% { opacity: 0; transform: none; } }
+@keyframes knv-tw-b3 { 0%,34% { opacity: 0; transform: translateY(-260px); animation-timing-function: cubic-bezier(.3,.7,.4,1); } 40% { opacity: 1; transform: translateY(8px); } 42% { transform: translateY(0); } 90% { opacity: 1; transform: none; } 96%,100% { opacity: 0; transform: none; } }
+@keyframes knv-tw-b4 { 0%,44% { opacity: 0; transform: translateY(-260px); animation-timing-function: cubic-bezier(.3,.7,.4,1); } 50% { opacity: 1; transform: translateY(8px); } 52% { transform: translateY(0); } 90% { opacity: 1; transform: none; } 96%,100% { opacity: 0; transform: none; } }
+@keyframes knv-tw-char-k { 0%,54% { opacity: 0; transform: translate(240px,94px) translateY(-30px); } 60%,90% { opacity: 1; transform: translate(240px,94px); } 96%,100% { opacity: 0; transform: translate(240px,94px); } }
+@keyframes knv-tw-bubble-k { 0%,62% { opacity: 0; transform: scale(.6); } 66%,90% { opacity: 1; transform: scale(1); } 96%,100% { opacity: 0; transform: scale(1); } }
+@keyframes knv-tw-pill-k { 0%,70% { opacity: 0; transform: scale(.6); } 74%,90% { opacity: 1; transform: scale(1); } 96%,100% { opacity: 0; transform: scale(1); } }
+@keyframes knv-tw-wave-k { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-12deg); } }
+.knv-tw-block { animation: knv-tw-b0 10s infinite both; }
+.knv-tw-b1 { animation-name: knv-tw-b1; }
+.knv-tw-b2 { animation-name: knv-tw-b2; }
+.knv-tw-b3 { animation-name: knv-tw-b3; }
+.knv-tw-b4 { animation-name: knv-tw-b4; }
+.knv-tw-char { animation: knv-tw-char-k 10s infinite both; transform-box: view-box; }
+.knv-tw-bubble { transform-origin: 348px 35px; animation: knv-tw-bubble-k 10s infinite both; }
+.knv-tw-pill { transform-origin: 425px 238px; animation: knv-tw-pill-k 10s infinite both; }
+.knv-tw-wave { transform-box: fill-box; transform-origin: 0% 100%; animation: knv-tw-wave-k 1s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .knv-tw-block, .knv-tw-char, .knv-tw-bubble, .knv-tw-pill, .knv-tw-wave { animation: none; opacity: 1; }
+}

@@ -10,7 +10,7 @@ import {
 } from '@/lib/api';
 import { loadCashfree, openCashfreeCheckout, returnedOrderId } from '@/lib/cashfree';
 
-export const CERTIFICATION_HANDOFF_KEY = 'knovate.certification.result';
+export const CERTIFICATION_HANDOFF_KEY = 'knovete.certification.result';
 
 const field =
   'w-full rounded-lg border border-ink/15 bg-white px-4 py-2.5 text-ink outline-none focus:border-gold focus:ring-2 focus:ring-gold/30';

@@ -106,7 +106,7 @@ export default function ReferDialog({
   };
 
   const targets: ShareTarget[] = [
-    { to: '', label: 'Knovate programs', reward: config.courseRewardRupees, kind: 'all' },
+    { to: '', label: 'Knovete programs', reward: config.courseRewardRupees, kind: 'all' },
     ...courses.map((c) => ({
       to: `/programs/${c.slug}`,
       label: `the ${c.title} program`,
@@ -114,7 +114,7 @@ export default function ReferDialog({
       kind: 'course' as const,
     })),
     ...(exams.length
-      ? [{ to: '/certifications', label: 'Knovate certification exams', reward: config.examRewardRupees, kind: 'exam' as const }]
+      ? [{ to: '/certifications', label: 'Knovete certification exams', reward: config.examRewardRupees, kind: 'exam' as const }]
       : []),
     ...exams.map((e) => ({
       to: `/certifications/${e.slug}`,
@@ -129,7 +129,7 @@ export default function ReferDialog({
   // was recommended rather than a general page they have to search.
   const shareLink = result ? (chosen.to ? `${result.link}?to=${encodeURIComponent(chosen.to)}` : result.link) : '';
   const shareText = result
-    ? `I'm learning with Knovate — take a look at ${chosen.label}. Use my link for ${config.friendDiscountPercent}% off your first program or exam: ${shareLink}`
+    ? `I'm learning with Knovete — take a look at ${chosen.label}. Use my link for ${config.friendDiscountPercent}% off your first program or exam: ${shareLink}`
     : '';
 
   return (
@@ -204,7 +204,7 @@ export default function ReferDialog({
               >
                 {targets.map((t) => (
                   <option key={t.to || 'all'} value={t.to}>
-                    {t.kind === 'all' ? 'Knovate programs (general)' : t.label.replace(/^the /, '')}
+                    {t.kind === 'all' ? 'Knovete programs (general)' : t.label.replace(/^the /, '')}
                   </option>
                 ))}
               </select>
@@ -227,7 +227,7 @@ export default function ReferDialog({
                       className="rounded-lg border border-ink/15 px-4 py-2.5 text-sm font-semibold text-ink hover:bg-sand">
                 {copied ? 'Copied' : 'Copy link'}
               </button>
-              <a href={`mailto:?subject=${encodeURIComponent('Learn with Knovate')}&body=${encodeURIComponent(shareText)}`}
+              <a href={`mailto:?subject=${encodeURIComponent('Learn with Knovete')}&body=${encodeURIComponent(shareText)}`}
                  className="rounded-lg border border-ink/15 px-4 py-2.5 text-center text-sm font-semibold text-ink hover:bg-sand">
                 Email
               </a>

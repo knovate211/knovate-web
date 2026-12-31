@@ -1,4 +1,4 @@
-# Netlify build config for the Knovate marketing site (Next.js).
+# Netlify build config for the Knovete marketing site (Next.js).
 # The official Next runtime plugin handles SSG/SSR and Next rewrites.
 [build]
   command = "npm run build"
