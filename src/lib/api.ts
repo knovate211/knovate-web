@@ -13,7 +13,8 @@ export interface EnquiryPayload {
   message?: string;
   source: string;
   page_url?: string;
-  /** Company leads for the hiring-test platform (/hire). */
+  /** Organisation leads: companies (/hire) and colleges (/colleges), where company is
+   *  the college name, job_title the designation and company_size the student strength. */
   company?: string;
   job_title?: string;
   company_size?: string;

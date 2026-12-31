@@ -18,6 +18,7 @@ export const site = {
     { label: 'Refer & earn', href: '/referrals' },
     { label: 'Placements', href: '/placements' },
     { label: 'For companies', href: '/hire' },
+    { label: 'For colleges', href: '/colleges' },
     { label: 'Blog', href: '/blog' },
     { label: 'About', href: '/about' },
   ],

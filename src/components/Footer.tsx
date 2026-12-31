@@ -27,6 +27,7 @@ export default function Footer() {
             <li><Link href="/verify" className="hover:text-ink">Verify a certificate</Link></li>
             <li><Link href="/about" className="hover:text-ink">About</Link></li>
             <li><Link href="/placements" className="hover:text-ink">Placements</Link></li>
+            <li><Link href="/colleges" className="hover:text-ink">For colleges</Link></li>
             <li><Link href="/blog" className="hover:text-ink">Blog</Link></li>
             <li><Link href="/contact" className="hover:text-ink">Contact</Link></li>
             <li><Link href="/refund-policy" className="hover:text-ink">Privacy policy</Link></li>
